@@ -1,0 +1,49 @@
+<div>
+  <form [formGroup]="form" (ngSubmit)="login()" class="space-y-4">
+    <div>
+      <input
+        type="email"
+        placeholder="Email"
+        formControlName="email"
+        class="w-full border p-2 rounded"
+      />
+      <p
+        *ngIf="form.controls.email.invalid && form.controls.email.touched"
+        class="text-red-500 text-sm"
+      >
+        Email inválido
+      </p>
+    </div>
+
+    <div>
+      <input
+        type="password"
+        placeholder="Password"
+        formControlName="password"
+        class="w-full border p-2 rounded"
+      />
+      <p
+        *ngIf="form.controls.password.invalid && form.controls.password.touched"
+        class="text-red-500 text-sm"
+      >
+        Password requerido
+      </p>
+    </div>
+
+    <button
+      type="submit"
+      class="w-full bg-blue-600 text-white py-2 rounded hover:bg-blue-700"
+    >
+      <span *ngIf="!isLoading">Iniciar sesión</span>
+      <app-spinner *ngIf="isLoading" [size]="'md'"></app-spinner>
+    </button>
+  </form>
+
+  <button
+    (click)="loginWithGoogle()"
+    class="w-full mt-4 bg-red-500 text-white py-2 rounded hover:bg-red-600"
+  >
+    <span *ngIf="!isLoadingGoogle">Login con Google</span>
+    <app-spinner *ngIf="isLoadingGoogle" [size]="'md'"></app-spinner>
+  </button>
+</div>
